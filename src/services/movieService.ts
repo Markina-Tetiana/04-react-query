@@ -7,9 +7,16 @@ interface FetchMoviesResponse {
   total_pages: number;
   total_results: number;
 }
+export interface FetchMoviesResult {
+  movies: Movie[];
+  totalPages: number;
+}
 const BaseURL = "https://api.themoviedb.org/3";
 
-const fetchMovies = async (query: string): Promise<Movie[]> => {
+const fetchMovies = async (
+  query: string,
+  page: number,
+): Promise<FetchMoviesResult> => {
   const token = import.meta.env.VITE_TMDB_TOKEN;
 
   const response = await axios.get<FetchMoviesResponse>(
@@ -19,14 +26,17 @@ const fetchMovies = async (query: string): Promise<Movie[]> => {
         query,
         include_adult: false,
         language: "en-US",
-        page: 1,
+        page,
       },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     },
   );
-  return response.data.results;
+  return {
+    movies: response.data.results,
+    totalPages: response.data.total_pages,
+  };
 };
 
 export default fetchMovies;
