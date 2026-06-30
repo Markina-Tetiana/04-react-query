@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import SearchBar from "../SearchBar/SearchBar";
 import fetchMovies, {
   type FetchMoviesResult,
@@ -30,6 +30,7 @@ function App() {
     queryKey: ["movies", searchQuery, page],
     queryFn: () => fetchMovies(searchQuery, page),
     enabled: searchQuery !== "",
+    placeholderData: keepPreviousData,
   });
   const movies = data?.movies ?? [];
   const totalPages = data?.totalPages ?? 0;
